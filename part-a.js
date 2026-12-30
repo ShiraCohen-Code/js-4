@@ -42,8 +42,7 @@ console.log("------------------------------------------");
 function printDetails(obj) {
     let counterVariable = 0;
     for (const key in obj) {
-        if (typeof obj[key] !== "function")
-        {
+        if (typeof obj[key] !== "function") {
             console.log(`${key}: ${obj[key]}`);
             counterVariable++;
         }
@@ -52,4 +51,28 @@ function printDetails(obj) {
 }
 
 printDetails(hangman);
+console.log("------------------------------------------");
 
+// א4
+const games = [
+    { lesson: 1, title: "משחק ניחושים", minutes: 35 },
+    { lesson: 2, title: "משחק ניחושים משודרג", minutes: 25 },
+    { lesson: 3, title: "איש תלוי", minutes: 40 },
+    { lesson: 4, title: "איש תלוי משודרג", minutes: 30 }
+];
+
+const LONG_MINUTES = 35;
+let sumMinutes = 0, maxMinutes = 0, longestGame = "", counterGames = 0;
+for (const game of games) {
+    sumMinutes += game.minutes;
+    if (game.minutes > maxMinutes) {
+        maxMinutes = game.minutes;
+        longestGame = game.title;
+    }
+    if (game.minutes >= LONG_MINUTES)
+        counterGames++;
+}
+
+console.log(sumMinutes);
+console.log(longestGame);
+console.log(counterGames);

@@ -1,4 +1,5 @@
 // א
+// א1
 const hangman = {
     title: "איש תלוי",
     emoji: "🔤",
@@ -18,3 +19,19 @@ const hangman = {
 console.log(hangman.describe());
 hangman.play();
 console.log(hangman.play());
+
+// א2
+function withTitle(game, title) {
+    const newObject = {
+        ...game,
+        title: title
+    }
+    return newObject;
+}
+
+const upgraded = withTitle(hangman, "איש תלוי משודרג");
+
+console.log(upgraded.describe());
+console.log(hangman.describe());
+
+console.log(upgraded === hangman);//יודפס false

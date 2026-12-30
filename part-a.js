@@ -19,6 +19,7 @@ const hangman = {
 console.log(hangman.describe());
 hangman.play();
 console.log(hangman.play());
+console.log("------------------------------------------");
 
 // א2
 function withTitle(game, title) {
@@ -35,3 +36,20 @@ console.log(upgraded.describe());
 console.log(hangman.describe());
 
 console.log(upgraded === hangman);//יודפס false
+console.log("------------------------------------------");
+
+// א3
+function printDetails(obj) {
+    let counterVariable = 0;
+    for (const key in obj) {
+        if (typeof obj[key] !== "function")
+        {
+            console.log(`${key}: ${obj[key]}`);
+            counterVariable++;
+        }
+    }
+    console.log(`יש ${counterVariable} שדות של נתונים`);
+}
+
+printDetails(hangman);
+

@@ -81,7 +81,7 @@ function showLesson(n) {
         render(fromLesson(catalog, n), n);
 }
 
-showLesson(3);
+showLesson(ALL);
 
 // ב3
 const indentation = 2;

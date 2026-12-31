@@ -13,6 +13,9 @@ class GameInfo {
         return `${this.title} | שיעור ${this.lesson} ${this.emoji}`;
     }
 
+    get description() {
+        return `${this.title} | שיעור ${this.lesson} ${this.emoji}`;
+    }
 
     isFromLesson(lesson) {
         return (this.lesson === lesson);
@@ -79,3 +82,15 @@ function showLesson(n) {
 }
 
 showLesson(3);
+
+// ב3
+const indentation = 2;
+const text = JSON.stringify(catalog, null, indentation);
+console.log(text);
+const copy = JSON.parse(text);
+console.log(copy[0].title);
+console.log(typeof (copy[0].addedAt));//התאריך הפך למחרוזת
+//console.log(GameInfo.describe(copy[0]));//הפונקציה לא עובדת כי JSON שומר את הנתונים של האובייקט ללא פונקציות
+const newObject = new GameInfo(copy[0].title, copy[0].emoji, copy[0].lesson, copy[0].link);
+console.log(newObject.describe());
+console.log(newObject.description);// המילה get מאפשרת לגשת למתודה כמו לתכונה רגילה, ללא סוגריים עגולים
